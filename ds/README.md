@@ -65,12 +65,21 @@ ETL's published backtest (19 Jun - 31 Jul 2015).
 
 ## Reproduce
 
-Install the CI dependencies first with `python -m pip install -r requirements-ci.txt` (includes Ruff, pytest, LightGBM and Optuna). The notebook-specific dependencies and commands follow. Record the exact environment and raw-data version when reproducing results.
+Use Python 3.12 in a clean virtual environment. The [research requirements](../requirements-research.txt) include the CI, notebook and report-rebuild dependencies. They are not a version lock; record the resolved environment and raw-data version for each reproduction run.
+
+```bash
+python -m venv .venv
+# Activate .venv: source .venv/bin/activate (macOS/Linux), or .venv\\Scripts\\Activate.ps1 (PowerShell)
+python -m pip install -r requirements-research.txt
+python -m pip freeze > environment-local.txt
+python -m pytest -q
+```
+
+Keep `environment-local.txt` local unless intentionally publishing a reviewed, reproducible environment snapshot. The commands below assume the virtual environment is active.
 
 From the repo root, with the source files in `.raw/rossmann/` and the project's Python environment:
 
 ```bash
-pip install -r requirements-ci.txt lightgbm optuna shap statsmodels jupytext nbconvert ipykernel
 ruff check ds tests && pytest -q                      # synthetic-data tests, no raw files needed
 python -m jupytext --set-kernel python3 --to ipynb --execute ds/notebooks/01_eda_time_series.py   # ~20 s
 python -m jupytext --set-kernel python3 --to ipynb --execute ds/notebooks/02_forecast_model.py    # ~6 min (4 threads)
