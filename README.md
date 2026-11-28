@@ -1,12 +1,22 @@
-# Retail Demand Forecasting | Store Performance & Causal Analysis
+# Retail Demand Forecasting
 
-[![ci](https://github.com/ayman-stat/powerbi-retail-network/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-retail-network/actions/workflows/ci.yml)
+**Store forecasting, promotions and competition** · Retail / Operations
 
-Like-for-like growth, store league tables, promotion and competition effects, staffing patterns and a six-week sales forecast for a 1,115-store drugstore chain.
+[![ci](https://github.com/ayman-stat/powerbi-retail-network/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-retail-network/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Portfolio](https://github.com/ayman-stat)
 
-**Domain:** Retail / store operations  ·  **Built with:** Power BI Desktop (PBIP, PBIR, TMDL), DAX, Python  ·  **Author:** [Mohamed Ayman](https://mohamedaymanstat.vercel.app)
+Supporting staffing and inventory planning with a six-week forecast and observational promotion and competition analysis.
 
-![Network overview](docs/img/01-network-overview.png)
+| Dataset / evidence | Scale or validation | Headline result |
+| :--- | :--- | :--- |
+| 1,115 stores | 1,017,209 store-days | 7.9% holdout MAPE |
+
+**Decision takeaway:** Retain the published gradient-boosting champion: the tuned challenger does not improve the holdout. Forecast intervals need further calibration.
+
+> Independent public-data case study. Results are historical analyses or offline simulations unless explicitly identified as randomized experimental estimates; no client deployment is claimed.
+
+[![Network overview — report preview](docs/img/01-network-overview.png)](docs/img/01-network-overview.png)
+
+**Explore:** [Key findings](#key-findings) · [Research workflow](#research-workflow) · [Research evidence](#research-evidence) · [Dashboard gallery](#dashboard-gallery) · [Reproduce the report](#reproduce-the-report) · [Engineering checks](#engineering-checks)
 
 ## Decision context
 
@@ -18,7 +28,7 @@ Support staffing, promotion and network planning with store-level forecasts and 
 
 This is an independent public-data case study, not a deployed client system. See the [architecture and reproducibility guide](docs/architecture.md) and the [model card](ds/model_card.md).
 
-## What the data says
+## Key findings
 
 - 2015 sales are up 3.3% like-for-like, driven by bigger baskets; like-for-like footfall is flat (-0.4%).
 - Promotions are associated with 39% higher daily sales (weekday-matched): about half from more shoppers, half from bigger baskets. The loyalty promotion shows no lift.
@@ -26,20 +36,7 @@ This is an independent public-data case study, not a deployed client system. See
 - Footfall swings 30% across the week: staff to the peak, not the average.
 - The forecast cuts error by 28% vs a naive baseline: 7.9% MAPE on six unseen weeks.
 
-## Pages
-
-| Page | Preview |
-|---|---|
-| 1. Network overview | <img src="docs/img/01-network-overview.png" width="420"> |
-| 2. Store league table | <img src="docs/img/02-store-league-table.png" width="420"> |
-| 3. Promotions | <img src="docs/img/03-promotions.png" width="420"> |
-| 4. Competition | <img src="docs/img/04-competition.png" width="420"> |
-| 5. Calendar & staffing | <img src="docs/img/05-calendar-staffing.png" width="420"> |
-| 6. Sales forecast | <img src="docs/img/06-sales-forecast.png" width="420"> |
-| 7. About & method | <img src="docs/img/07-about-method.png" width="420"> |
-| Filter panel (open) | <img src="docs/img/08-filter-panel.png" width="420"> |
-
-## Model and DAX
+## Semantic model and business intelligence
 
 - A slide-in filter panel per page (button + display-only bookmarks) with page-specific slicers, a Clear all button and a filter breadcrumb.
 - Like-for-like sales and footfall in DAX (same stores, same months).
@@ -51,7 +48,7 @@ This is an independent public-data case study, not a deployed client system. See
 - Backtest: trained to 18 Jun 2015, tested on 19 Jun - 31 Jul 2015 (the Kaggle horizon); RMSPE 0.110 vs 0.148 for the baseline.
 - Competition: difference-in-differences event study on 131 competitor openings.
 
-## Data science
+## Research workflow
 
 Three notebooks reproduce the report's forecast and causal numbers exactly, then test them harder ([ds/README](ds/README.md), [model card](ds/model_card.md)):
 
@@ -60,6 +57,25 @@ Three notebooks reproduce the report's forecast and causal numbers exactly, then
 - [03 · Causal effects](ds/notebooks/03_causal_effects.ipynb):
   - Promotions: +39% (95% CI +37% to +41%) with fixed effects and week-clustered errors.
   - Competitor openings: −7.9% (95% CI −9.8% to −6.0%) in an event study with flat pre-trends, placebo tests and a distance dose-response.
+
+## Research evidence
+
+| Rolling forecast evaluation | Competitor event study |
+| :---: | :---: |
+| [![Rolling forecast evaluation](ds/figures/02-backtest.png)](ds/figures/02-backtest.png) | [![Competitor event study](ds/figures/03-competitor-event-study.png)](ds/figures/03-competitor-event-study.png) |
+
+## Dashboard gallery
+
+| Page | Preview |
+|---|---|
+| 1. Network overview | <img src="docs/img/01-network-overview.png" width="420"> |
+| 2. Store league table | <img src="docs/img/02-store-league-table.png" width="420"> |
+| 3. Promotions | <img src="docs/img/03-promotions.png" width="420"> |
+| 4. Competition | <img src="docs/img/04-competition.png" width="420"> |
+| 5. Calendar & staffing | <img src="docs/img/05-calendar-staffing.png" width="420"> |
+| 6. Sales forecast | <img src="docs/img/06-sales-forecast.png" width="420"> |
+| 7. About & method | <img src="docs/img/07-about-method.png" width="420"> |
+| Filter panel (open) | <img src="docs/img/08-filter-panel.png" width="420"> |
 
 ## Design
 
@@ -74,7 +90,7 @@ Three notebooks reproduce the report's forecast and causal numbers exactly, then
 
 The source licence does not allow redistribution, so `data/` is not committed. To rebuild it, download the source files into `.raw/` as described at the top of `etl/build_data.py`, then run the ETL.
 
-## How to run
+## Reproduce the report
 
 1. Open `RetailNetwork.pbip` in Power BI Desktop (October 2026 or later; PBIR and DAX user-defined functions).
 2. Build the data (step below), set the `DataSource` parameter to `Local` and `LocalDataFolder` to this repo's `data\` folder, then refresh.
@@ -104,7 +120,7 @@ These synthetic-data checks do not regenerate the datasets, execute all research
 - 180 stores have no data for Jul - Dec 2014 (a gap in the source); like-for-like compares only store-months present in both years.
 - Competition data records only the nearest competitor.
 
-## More in this portfolio
+## Related case studies
 
 - [Olist Marketplace Performance](https://github.com/ayman-stat/powerbi-olist-marketplace): E-commerce / marketplace
 - [Retail Bank Campaign Strategy](https://github.com/ayman-stat/powerbi-bank-campaign-strategy): Banking / direct marketing
