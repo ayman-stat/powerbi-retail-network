@@ -9,6 +9,10 @@ Data: Rossmann Store Sales (Kaggle competition, 2015), 1,017,209 store-days, Jan
 allow redistribution, so the notebooks show profiles and aggregates only, and you need the source files in `.raw/` to
 rerun them (see `etl/build_data.py`).
 
+[Project overview](../README.md) · [Model card](model_card.md) · [Architecture](../docs/architecture.md) · [Metrics](reports/metrics.json)
+
+> Research and report benchmarks are distinct from a production deployment. Model recommendations require prospective validation before operational adoption.
+
 ## Lifecycle
 
 | Stage (CRISP-DM) | Notebook | Key output |
@@ -60,6 +64,8 @@ ETL's published backtest (19 Jun - 31 Jul 2015).
 ![Seasonality](figures/01-seasonality.png)
 
 ## Reproduce
+
+Install the CI dependencies first with `python -m pip install -r requirements-ci.txt` (includes Ruff, pytest, LightGBM and Optuna). The notebook-specific dependencies and commands follow. Record the exact environment and raw-data version when reproducing results.
 
 From the repo root, with the source files in `.raw/rossmann/` and the project's Python environment:
 
