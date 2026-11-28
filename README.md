@@ -1,4 +1,4 @@
-# Retail Network Performance
+# Retail Demand Forecasting | Store Performance & Causal Analysis
 
 [![ci](https://github.com/ayman-stat/powerbi-retail-network/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-retail-network/actions/workflows/ci.yml)
 
@@ -8,11 +8,21 @@ Like-for-like growth, store league tables, promotion and competition effects, st
 
 ![Network overview](docs/img/01-network-overview.png)
 
+## Decision context
+
+Support staffing, promotion and network planning with store-level forecasts and observational effect estimates.
+
+**Evidence boundary:** Weekday matching and fixed effects reduce confounding but do not establish randomization. Difference-in-differences relies on parallel trends, no anticipation and limited spillovers.
+
+**Release gate:** Validate forecast coverage across stores and seasons; check promotion economics, pre-trends and sensitivity to concurrent changes before operational decisions.
+
+This is an independent public-data case study, not a deployed client system. See the [architecture and reproducibility guide](docs/architecture.md) and the [model card](ds/model_card.md).
+
 ## What the data says
 
 - 2015 sales are up 3.3% like-for-like, driven by bigger baskets; like-for-like footfall is flat (-0.4%).
-- Promotions lift daily sales 39% (weekday-matched): about half from more shoppers, half from bigger baskets. The loyalty promotion shows no lift.
-- A new competitor nearby costs a typical store 7% of sales (difference in differences); one in three loses 10% or more.
+- Promotions are associated with 39% higher daily sales (weekday-matched): about half from more shoppers, half from bigger baskets. The loyalty promotion shows no lift.
+- A nearby competitor opening is associated with an estimated 7% decline in sales (difference in differences); one in three loses 10% or more.
 - Footfall swings 30% across the week: staff to the peak, not the average.
 - The forecast cuts error by 28% vs a naive baseline: 7.9% MAPE on six unseen weeks.
 
@@ -78,6 +88,16 @@ python build/report.py        # writes the PBIR report
 ```
 
 The report and model are generated from code (`build/`, using a shared design toolkit), so every visual, measure and page is reviewable in a diff.
+
+## Engineering checks
+
+```bash
+python -m pip install -r requirements-ci.txt
+ruff check ds tests
+pytest -q
+```
+
+These synthetic-data checks do not regenerate the datasets, execute all research notebooks, or validate the Power BI report in Desktop. For the full data-science workflow, follow [ds/README.md](ds/README.md).
 
 ## Limitations
 
