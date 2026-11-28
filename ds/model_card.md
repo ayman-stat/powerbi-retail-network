@@ -1,5 +1,19 @@
 # Model card: six-week store-day sales forecast (and the causal estimates beside it)
 
+[Project overview](../README.md) · [Research and reproduction](README.md) · [Architecture](../docs/architecture.md) · [Recorded metrics](reports/metrics.json)
+
+## Model status and approval boundary
+
+**Status:** independent historical public-data analysis; not approved or deployed for live decisions. Report benchmarks are retained for reproducibility. Challenger recommendations are candidates for prospective validation, not release approvals.
+
+**Evidence boundary:** The forecast is conditional on open days and known planned inputs. The promotion and competitor estimates depend on observational identification assumptions.
+
+**Release acceptance:** Validate on current store histories including holiday periods; calibrate prediction intervals, investigate persistent store-level bias, and confirm staffing economics with actual labor data.
+
+**Operational ownership:** a real deployment would require named business, data and model-risk owners, documented approval, monitoring and rollback. Thresholds below are proposed operating rules, not evidence that monitoring is running.
+
+---
+
 ## 1. Forecast model
 
 | | |
@@ -108,5 +122,4 @@ which differ by state, so holiday weeks deserve manual review in the states with
 **Assumptions.**
 * Promotions: after the calendar controls, promotion weeks are as good as random. They alternate network-wide, so this
   is close to a natural experiment.
-* Competitors: no selection on future trends. Where competitors choose to open, the month-only timing and the
-  nearest-competitor-only record all bias the estimate towards zero.
+* Competitors: no selection on future trends. Competitor location selection, month-only timing and the nearest-competitor-only record can bias estimates; the direction is not established.
