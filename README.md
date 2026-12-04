@@ -2,17 +2,17 @@
 
 **Store forecasting, promotions and competition** · Retail / Operations
 
-[![ci](https://github.com/ayman-stat/powerbi-retail-network/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-retail-network/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Portfolio](https://github.com/ayman-stat)
+[![ci](https://github.com/ayman-stat/powerbi-retail-network/actions/workflows/ci.yml/badge.svg)](https://github.com/ayman-stat/powerbi-retail-network/actions/workflows/ci.yml) · [Research notebooks](ds/README.md) · [Model card](ds/model_card.md) · [Architecture](docs/architecture.md) · [Portfolio](https://mohamedaymanstat.vercel.app) · [CV](https://mohamedaymanstat.vercel.app/resume.pdf)
 
-Supporting staffing and inventory planning with a six-week forecast and observational promotion and competition analysis.
+**Business question:** How much will each store sell over the next six weeks, and how are promotions and new competitors associated with sales?
 
 | Dataset / evidence | Scale or validation | Headline result |
 | :--- | :--- | :--- |
-| 1,115 stores | 1,017,209 store-days | 7.9% holdout MAPE |
+| 1,115 stores | 1,017,209 store-days | 7.9% holdout MAPE vs 11.0% for a naive rule |
 
-**Decision takeaway:** Retain the published gradient-boosting champion: the tuned challenger does not improve the holdout. Forecast intervals need further calibration.
+**Recommendation:** Retain the published gradient-boosting champion: the tuned challenger does not improve the holdout. Forecast intervals need further calibration.
 
-> Independent public-data case study. Results are historical analyses or offline simulations unless explicitly identified as randomized experimental estimates; no client deployment is claimed.
+> **Evidence type: public data.** Rossmann Store Sales (Kaggle, 2015): 1,115 stores, Jan 2013 - Jul 2015. Promotion and competitor effects are observational estimates, not randomised ones. Results are historical analyses or offline simulations unless explicitly identified as randomized experimental estimates. No client or employer data is used, and no deployment is claimed.
 
 [![Network overview — report preview](docs/img/01-network-overview.png)](docs/img/01-network-overview.png)
 
@@ -34,7 +34,7 @@ This is an independent public-data case study, not a deployed client system. See
 - Promotions are associated with 39% higher daily sales (weekday-matched): about half from more shoppers, half from bigger baskets. The loyalty promotion shows no lift.
 - A nearby competitor opening is associated with an estimated 7% decline in sales (difference in differences); one in three loses 10% or more.
 - Footfall swings 30% across the week: staff to the peak, not the average.
-- The forecast cuts error by 28% vs a naive baseline: 7.9% MAPE on six unseen weeks.
+- The forecast cuts error by 28% vs a naive baseline (an 8-week median by store, weekday and promotion): 7.9% vs 11.0% MAPE on six unseen weeks.
 
 ## Semantic model and business intelligence
 
@@ -129,4 +129,8 @@ These synthetic-data checks do not regenerate the datasets, execute all research
 - [Telecom Churn & Subscriber Value](https://github.com/ayman-stat/powerbi-telecom-churn-value): Telecom / CVM
 
 ---
-Mohamed Ayman, Senior Data Scientist  ·  [Portfolio](https://mohamedaymanstat.vercel.app)  ·  [GitHub](https://github.com/ayman-stat)  ·  [LinkedIn](https://www.linkedin.com/in/mohamed-ghareb/)
+## Work with me
+
+Mohamed Ayman, Senior Data Scientist: customer analytics, experimentation and applied statistics. Open to senior roles (remote, or relocating to KSA, UAE or Qatar), part-time contracts and scoped projects.
+
+[Portfolio](https://mohamedaymanstat.vercel.app) · [CV (PDF)](https://mohamedaymanstat.vercel.app/resume.pdf) · [Freelance services](https://mohamedaymanstat.vercel.app/freelance) · [LinkedIn](https://www.linkedin.com/in/mohamed-ghareb/) · [GitHub](https://github.com/ayman-stat)
